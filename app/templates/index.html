@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analizador de Números</title>
+
+    <style>
+
+        body{
+            background-color: #f2f2f2;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h1{
+            color: blue;
+        }
+
+        form{
+            background-color: white;
+            width: 400px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input{
+            width: 300px;
+            padding: 10px;
+        }
+
+        select{
+            width: 320px;
+            padding: 10px;
+        }
+
+        button{
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        h2{
+            color: green;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Analizador de Números</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Ingrese números separados por coma:</label>
+
+        <br><br>
+
+        <input type="text" name="numeros">
+
+        <br><br>
+
+        <label>Seleccione una opción:</label>
+
+        <br><br>
+
+        <select name="opcion">
+
+            <option value="suma">Suma</option>
+
+            <option value="promedio">Promedio</option>
+
+            <option value="mayor">Número Mayor</option>
+
+            <option value="menor">Número Menor</option>
+
+            <option value="pares">Números Pares</option>
+
+            <option value="impares">Números Impares</option>
+
+            <option value="cuadrados">Números al Cuadrado</option>
+
+            <option value="mayores_10">Mayores a 10</option>
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">Procesar</button>
+
+    </form>
+
+    <br>
+
+    <h2>Resultado</h2>
+
+    <p>Tus números fueron: {{ numeros }}</p>
+
+    <p>{{ mensaje }}: {{ resultado }}</p>
+
+</body>
+</html>
